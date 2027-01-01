@@ -22,6 +22,9 @@ def test_converter_imports():
     from stig_converter.converters.ckl_to_markdown import convert_ckl_to_md
     from stig_converter.converters.ckl_to_cklb import convert_ckl_to_cklb
     from stig_converter.converters.cklb_to_ckl import convert_cklb_to_ckl
+    from stig_converter.converters.cklb_to_csv import convert_cklb_to_csv
+    from stig_converter.converters.cklb_to_json import convert_cklb_to_json
+    from stig_converter.converters.cklb_to_markdown import convert_cklb_to_md
     from stig_converter.converters.xccdf_to_ckl import convert_xccdf_to_ckl
     from stig_converter.converters.xccdf_to_cklb import convert_xccdf_to_cklb
     from stig_converter.get_new_stigs import get_stig_json, get_stig_zip
@@ -29,6 +32,7 @@ def test_converter_imports():
         convert_ckl_to_csv, convert_ckl_to_json, convert_csv_to_json,
         convert_json_to_ckl, convert_checklist_to_md, convert_json_to_md,
         convert_ckl_to_md, convert_ckl_to_cklb, convert_cklb_to_ckl,
+        convert_cklb_to_csv, convert_cklb_to_json, convert_cklb_to_md,
         convert_xccdf_to_ckl, convert_xccdf_to_cklb,
         write_stigs, get_stig_json, get_stig_zip,
     ])

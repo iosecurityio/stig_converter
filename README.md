@@ -9,7 +9,7 @@
 | Input   | Output                          | Notes                                              |
 | ------- | ------------------------------- | -------------------------------------------------- |
 | `.ckl`  | `.csv`, `.json`, `.md`, `.cklb` |                                                    |
-| `.cklb` | `.ckl`                          |                                                    |
+| `.cklb` | `.ckl`, `.csv`, `.json`, `.md`  |                                                    |
 | `.csv`  | `.json`                         |                                                    |
 | `.json` | `.ckl`, `.md`                   | JSON → CKL requires `--template-ckl`               |
 | `.xml`  | `.ckl`, `.cklb`                 | DISA XCCDF Benchmark; all findings → Not_Reviewed  |
@@ -62,6 +62,15 @@ stig_converter convert -i data/checklist.ckl -o data/checklist.cklb
 
 # CKLB to CKL
 stig_converter convert -i data/checklist.cklb -o data/checklist.ckl
+
+# CKLB to CSV
+stig_converter convert -i data/checklist.cklb -o data/report.csv
+
+# CKLB to JSON
+stig_converter convert -i data/checklist.cklb -o data/findings.json
+
+# CKLB to Markdown
+stig_converter convert -i data/checklist.cklb -o data/report.md
 
 # XCCDF Benchmark to CKL (blank checklist, all findings Not_Reviewed)
 stig_converter convert -i data/U_ASD_STIG_V6R4_Manual-xccdf.xml -o data/checklist.ckl
