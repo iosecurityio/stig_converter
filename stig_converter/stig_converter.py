@@ -23,11 +23,11 @@ from typing import Optional
 __version__ = "2.5"
 
 _SUPPORTED_CONVERSIONS = {
-    "ckl":  ["csv", "json", "md", "cklb"],
-    "cklb": ["ckl"],
-    "csv":  ["json"],
+    "ckl": ["csv", "json", "md", "cklb"],
+    "cklb": ["ckl", "csv", "json", "md"],
+    "csv": ["json"],
     "json": ["ckl", "md"],
-    "xml":  ["ckl", "cklb"],
+    "xml": ["ckl", "cklb"],
 }
 
 
@@ -92,16 +92,19 @@ class STIGConverter:
         return str(p.with_name(f"{p.stem}-{self.date}{p.suffix}"))
 
     _DISPATCH: dict = {
-        ("ckl",  "csv"):  "_ckl_to_csv",
-        ("ckl",  "json"): "_ckl_to_json",
-        ("ckl",  "md"):   "_ckl_to_md",
-        ("ckl",  "cklb"): "_ckl_to_cklb",
-        ("cklb", "ckl"):  "_cklb_to_ckl",
-        ("csv",  "json"): "_csv_to_json",
-        ("json", "ckl"):  "_json_to_ckl",
-        ("json", "md"):   "_json_to_md",
-        ("xml",  "ckl"):  "_xccdf_to_ckl",
-        ("xml",  "cklb"): "_xccdf_to_cklb",
+        ("ckl", "csv"): "_ckl_to_csv",
+        ("ckl", "json"): "_ckl_to_json",
+        ("ckl", "md"): "_ckl_to_md",
+        ("ckl", "cklb"): "_ckl_to_cklb",
+        ("cklb", "ckl"): "_cklb_to_ckl",
+        ("cklb", "csv"): "_cklb_to_csv",
+        ("cklb", "json"): "_cklb_to_json",
+        ("cklb", "md"): "_cklb_to_md",
+        ("csv", "json"): "_csv_to_json",
+        ("json", "ckl"): "_json_to_ckl",
+        ("json", "md"): "_json_to_md",
+        ("xml", "ckl"): "_xccdf_to_ckl",
+        ("xml", "cklb"): "_xccdf_to_cklb",
     }
 
     def convert(self) -> str:
@@ -153,6 +156,21 @@ class STIGConverter:
         from stig_converter.converters.cklb_to_ckl import convert_cklb_to_ckl
         return convert_cklb_to_ckl(self.input_file_path, self.output_file_path)
 
+    def _cklb_to_csv(self) -> str:
+        from stig_converter.converters.cklb_to_csv import convert_cklb_to_csv
+
+        return convert_cklb_to_csv(self.input_file_path, self.output_file_path)
+
+    def _cklb_to_json(self) -> str:
+        from stig_converter.converters.cklb_to_json import convert_cklb_to_json
+
+        return convert_cklb_to_json(self.input_file_path, self.output_file_path)
+
+    def _cklb_to_md(self) -> str:
+        from stig_converter.converters.cklb_to_markdown import convert_cklb_to_md
+
+        return convert_cklb_to_md(self.input_file_path, self.output_file_path)
+
     def _xccdf_to_ckl(self) -> str:
         from stig_converter.converters.xccdf_to_ckl import convert_xccdf_to_ckl
         return convert_xccdf_to_ckl(self.input_file_path, self.output_file_path)
@@ -194,7 +212,7 @@ def create_parser() -> argparse.ArgumentParser:
             "Convert DISA STIG checklists between CKL, CSV, JSON, and Markdown formats.\n\n"
             "Supported conversions:\n"
             "  CKL  →  CSV, JSON, Markdown, CKLB\n"
-            "  CKLB →  CKL\n"
+            "  CKLB →  CKL, CSV, JSON, Markdown\n"
             "  CSV  →  JSON\n"
             "  JSON →  CKL, Markdown\n"
             "  XML  →  CKL, CKLB  (DISA XCCDF Benchmark)\n\n"
@@ -212,6 +230,9 @@ def create_parser() -> argparse.ArgumentParser:
             "  %(prog)s -i findings.json -o report.md\n"
             "  %(prog)s -i checklist.ckl -o checklist.cklb\n"
             "  %(prog)s -i checklist.cklb -o checklist.ckl\n"
+            "  %(prog)s -i checklist.cklb -o report.csv\n"
+            "  %(prog)s -i checklist.cklb -o findings.json\n"
+            "  %(prog)s -i checklist.cklb -o report.md\n"
             "  %(prog)s -i benchmark.xml -o checklist.ckl\n"
             "  %(prog)s -i benchmark.xml -o checklist.cklb\n"
         ),
